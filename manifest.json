@@ -1,0 +1,9 @@
+{
+  "name": "الطموح | Ambition",
+  "short_name": "الطموح",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#05060A",
+  "theme_color": "#E8834A",
+  "description": "حوّل ساعات تركيزك إلى فيلا معمارية تُبنى طوبة بطوبة."
+}
