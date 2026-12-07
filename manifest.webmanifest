@@ -1,0 +1,24 @@
+{
+  "name": "ALTOMOOH — الطموح",
+  "short_name": "ALTOMOOH",
+  "description": "The architecture of progress — focus, projects and insights in one calm space.",
+  "id": "./",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#06080c",
+  "theme_color": "#06080c",
+  "lang": "ar",
+  "dir": "rtl",
+  "categories": ["productivity", "lifestyle", "utilities"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Start focus · ابدأ التركيز", "short_name": "Focus", "url": "./?go=focus&source=shortcut", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Insights · التحليلات", "short_name": "Insights", "url": "./?go=insights&source=shortcut", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
+  ]
+}
