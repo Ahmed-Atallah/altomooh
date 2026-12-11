@@ -448,11 +448,9 @@ document.addEventListener("change", (e) => {
       break;
     case "chime":
     case "vib":
-    case "speak":
       S.settings[b] = v.checked;
       save();
       if (b === "chime" && v.checked) Snd.chime();
-      if (b === "speak" && v.checked) speak(S.name ? t("n_task_nm", S.name) : t("n_task"));
       break;
     case "notify":
       S.settings.notify = v.checked;

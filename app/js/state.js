@@ -23,12 +23,11 @@ function def() {
     settings: {
       dur: 25,
       open: false,
-      sound: "rain",
+      sound: "waves",
       vol: 0.6,
       chime: true,
       vib: true,
       notify: true,
-      speak: false,
       cap: 120,
       last: "",
     },
@@ -51,12 +50,11 @@ function norm(o) {
   r.settings = {
     dur: clamp(Math.round(+so.dur) || 25, 1, 240),
     open: !!so.open,
-    sound: so.sound === undefined ? "rain" : SOUNDS.includes(so.sound) ? so.sound : "",
+    sound: so.sound === undefined ? "waves" : SOUNDS.includes(so.sound) ? so.sound : "",
     vol: clamp(isFinite(+so.vol) && so.vol !== "" && so.vol != null ? +so.vol : 0.6, 0, 1),
     chime: so.chime !== false,
     vib: so.vib !== false,
     notify: so.notify !== false,
-    speak: !!so.speak,
     cap: [60, 120, 180].includes(+so.cap) ? +so.cap : 120,
     last: String(so.last || "").slice(0, 40),
   };

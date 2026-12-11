@@ -133,13 +133,12 @@ const Snd = {
       chain(
         this.src("white"),
         [
-          ["highpass", 900],
-          ["lowpass", 7500],
+          ["highpass", 1200],
+          ["lowpass", 4200],
         ],
-        0.22,
+        0.09,
       );
-      chain(this.src("pink"), [["lowpass", 1400]], 0.5);
-      loop(() => tick(2500 + Math.random() * 3500, 2, 0.05 + Math.random() * 0.06, 0.03), 50, 170);
+      chain(this.src("pink"), [["lowpass", 1100]], 0.55);
     } else if (kind === "waves") {
       const a = chain(this.src("brown"), [["lowpass", 700]], 0.2);
       lfo(0.09, 0.85, a.gain);

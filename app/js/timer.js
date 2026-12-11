@@ -152,20 +152,6 @@ function record(r, sec, end) {
     completed: oc && !was && occSec(oc.id) >= tk.targetMin * 60 ? tk.title : null,
   };
 }
-function speak(txt) {
-  try {
-    const y = window.speechSynthesis;
-    if (!y) return;
-    const lg = S.lang === "en" ? "en" : "ar",
-      vs = y.getVoices();
-    if (vs.length && !vs.some((v) => v.lang.toLowerCase().startsWith(lg))) return;
-    const u = new SpeechSynthesisUtterance(txt);
-    u.lang = lg === "en" ? "en-US" : "ar-SA";
-    u.rate = 0.95;
-    y.cancel();
-    setTimeout(() => y.speak(u), 600);
-  } catch (e) {}
-}
 function endRun() {
   clearInterval(tickI);
   tickI = 0;
@@ -187,7 +173,7 @@ function completeRun(sec) {
   }
   return r;
 }
-function afterRun(r) {
+function afterRun(r, early) {
   if (r === undefined) return;
   if (r === null) {
     toast(t("too_short"));
@@ -198,11 +184,11 @@ function afterRun(r) {
     render();
     return;
   }
-  if (S.settings.chime) Snd.chime();
-  if (S.settings.vib && navigator.vibrate) navigator.vibrate([180, 80, 180, 80, 320]);
+  if (!early && S.settings.chime) Snd.chime();
+  if (!early && S.settings.vib && navigator.vibrate) navigator.vibrate([180, 80, 180, 80, 320]);
   const nm = S.name ? S.name : "",
     msg = r.completed ? (nm ? t("n_task_nm", nm) : t("n_task")) : nm ? t("n_sess_nm", nm) : t("n_sess");
-  if (S.settings.notify && "Notification" in window && Notification.permission === "granted" && document.hidden) {
+  if (!early && S.settings.notify && "Notification" in window && Notification.permission === "granted" && document.hidden) {
     try {
       navigator.serviceWorker.ready.then((g) =>
         g.showNotification("ALTOMOOH", {
@@ -215,10 +201,9 @@ function afterRun(r) {
       );
     } catch (e) {}
   }
-  if (S.settings.speak) speak(msg);
   ui.drop = r.gained;
   render();
-  doneSheet(r);
+  doneSheet(r, early);
 }
 function finishSession() {
   if (!run) return;
@@ -246,11 +231,11 @@ async function stopSession() {
     if (was === "run" && run.state === "pause") resumeSession();
     return;
   }
-  afterRun(completeRun(elapsed()));
+  afterRun(completeRun(elapsed()), true);
 }
-function doneSheet(r) {
+function doneSheet(r, early) {
   const nb = houseInfo();
-  openSheet(`<div class="done stack"><div class="big">${ic("check")}</div><div><h2>${esc(t("done_t"))}</h2><p>${esc(r.gained > 0 ? t("done_s", nBricks(r.gained)) : t("done_s0", clock(nb.toNext)))}</p>${r.completed ? `<p style="color:var(--au2);margin-top:6px">${esc(t("completed_task", r.completed))}</p>` : ""}</div>
+  openSheet(`<div class="done stack"><div class="big">${ic("check")}</div><div><h2>${esc(t(!early ? "done_t" : r.completed ? "task_done_t" : "saved_t"))}</h2><p>${esc(r.gained > 0 ? t("done_s", nBricks(r.gained)) : t("done_s0", clock(nb.toNext)))}</p>${r.completed ? `<p style="color:var(--au2);margin-top:6px">${esc(t("completed_task", r.completed))}</p>` : ""}</div>
   <div class="stats"><div class="stat"><small>${esc(t("focus_time"))}</small><b>${fmtH(r.sec)}</b></div><div class="stat"><small>${esc(t("today"))}</small><b>${fmtH(todaySec())}</b></div></div>
   <div class="acts" style="width:100%"><button class="btn" data-go="focus" data-act="sheet-x">${esc(t("again"))}</button><button class="btn pri" data-go="house" data-act="sheet-x">${ic("house", "sm")} ${esc(t("view_house"))}</button></div></div>`);
 }
