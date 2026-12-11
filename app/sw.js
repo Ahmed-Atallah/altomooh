@@ -1,5 +1,5 @@
 /* ALTOMOOH service worker — offline shell + notification support */
-const VERSION='altomooh-app-16';
+const VERSION='altomooh-app-17';
 const SHELL=['./','app.css','house3d.js','i18n.js','config.js','js/core.js','js/state.js','js/plans.js','js/logic.js','js/ui-kit.js','js/sound.js','js/timer.js','js/views.js','js/analytics.js','js/home.js','js/focus.js','js/projects.js','js/house.js','js/insights.js','js/settings.js','js/shell.js','js/sync.js','js/data-io.js','js/events.js','js/onboarding.js','js/app.js','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/favicon.svg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>Promise.allSettled(SHELL.map(u=>c.add(u)))).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('altomooh-app-')&&k!==VERSION).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
